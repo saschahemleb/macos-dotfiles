@@ -81,10 +81,10 @@ type only decides what belongs to the employer: the LiteLLM gateway, Eventim
 services such as `eventim-mcp` and the GitLab host, and the Homebrew package
 lists.
 
-On work machines, both agents use the company LiteLLM gateway. They get a token
-from `/Library/Application Support/ClaudeCode/entra-cli-auth`, which the
+On work machines, Codex and Claude Code use the company LiteLLM gateway and get a token from
+`/Library/Application Support/ClaudeCode/entra-cli-auth`, which the
 [claude-code setup](https://git.eventim.net/ai-enablement/platform/developer-tools/claude-code)
-installs. Private machines use both with their defaults; sign in with `codex login` and
+installs. Private machines use their defaults; sign in with `codex login` and
 `claude login`.
 
 chezmoi deploys `~/.claude/settings.json` as a whole file.
@@ -108,7 +108,7 @@ Codex and T3 Code don't list the models of a LiteLLM gateway themselves.
   `curl -H "Authorization: Bearer $("/Library/Application Support/ClaudeCode/entra-cli-auth")" <base_url>/models`.
   `<base_url>/models/<name>` returns its context and output limits.
 - **Claude Code** gets its picker from `modelPicker` in
-  `dot_claude/settings.json`.
-- **T3 Code's Claude provider** only knows Anthropic's built-in model IDs, so the
-  LiteLLM names are pinned as `customModels` in
+  `dot_claude/settings.json`. `modelOverrides` routes its built-in aliases to
+  the gateway.
+- **T3 Code's Claude provider** uses gateway names pinned as `customModels` in
   `private_dot_t3/private_userdata/modify_settings.json`.

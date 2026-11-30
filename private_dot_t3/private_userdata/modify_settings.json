@@ -1,5 +1,5 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Providers follow the installed CLIs. Only the work machines route them through the LiteLLM gateway. */ -}}
+{{- /* Codex and Claude use the LiteLLM gateway on work machines. */ -}}
 {{- $gateway := eq .workstation_type "work" -}}
 {{- $claude := lookPath "claude" -}}
 {{- $codex := lookPath "codex" -}}
@@ -14,6 +14,11 @@
   "removeAgentCreditsOnMerge": true,
   "reviewGuidesEnabled": true,
   "addProjectBaseDirectory": "~/Developer/",
+  "providerModelPreferences.claudeAgent.hiddenModels": [
+    "claude-fable-5-2",
+    "claude-openai-glob-luna-6-cheap"
+  ],
+  "providerInstances.claudeAgent.config.customModels": [],
   "providerInstances.codex.config.setupMode": "existing"
 }` | fromJson -}}
 {{- if not $claude -}}
@@ -33,10 +38,10 @@
     ]
   }]
 }` | fromJson -}}
-{{- /* T3 Code has no way to list Claude models from LiteLLM, so they are custom models. Codex gets its models from the catalog in ~/.codex/litellm_models.json. */ -}}
 {{-   $claudeBuiltInModels := list
   "claude-opus-5-5"
   "claude-sonnet-5-5"
+  "claude-fable-5-2"
   "claude-fable-5-1"
   "claude-fable-5"
   "claude-opus-5"
@@ -48,6 +53,7 @@
   "claude-sonnet-4-6"
   "claude-haiku-5-5"
   "claude-haiku-4-5"
+  "claude-openai-glob-luna-6-cheap"
 -}}
 {{-   $pinned = merge (dict
   "providerModelPreferences.claudeAgent.hiddenModels" $claudeBuiltInModels
@@ -56,15 +62,20 @@
     "enabled" true
     "config" (dict "customModels" (list
       (dict "slug" "bedrock-anthropic-eu-opus-55-expensive[1m]" "name" "Opus 5.5" "capabilities" $effort)
-      (dict "slug" "bedrock-anthropic-eu-sonnet-55-affordable[1m]" "name" "Sonnet 5.5" "capabilities" $effort)
-      (dict "slug" "bedrock-anthropic-eu-haiku-45-cheap" "name" "Haiku 4.5" "capabilities" (dict "optionDescriptors" list))
+      (dict "slug" "bedrock-anthropic-eu-sonnet-55-expensive[1m]" "name" "Sonnet 5.5" "capabilities" $effort)
+      (dict "slug" "bedrock-anthropic-eu-haiku-55-cheap[1m]" "name" "Haiku 5.5" "capabilities" (dict "optionDescriptors" list))
     ))
   )
 ) (`{
   "defaultModelSelection": {
     "instanceId": "claudeAgent",
-    "model": "bedrock-anthropic-eu-sonnet-55-affordable[1m]",
+    "model": "bedrock-anthropic-eu-sonnet-55-expensive[1m]",
     "options": [{ "id": "effort", "value": "high" }]
+  },
+  "textGenerationModelSelection": {
+    "instanceId": "claudeAgent",
+    "model": "bedrock-anthropic-eu-haiku-55-cheap[1m]",
+    "options": [{ "id": "effort", "value": "medium" }]
   },
   "favorites": []
 }` | fromJson) $pinned -}}
@@ -85,17 +96,16 @@
 {{- end -}}
 {{- if and $codex $gateway -}}
 {{-   $pinned = merge (dict
-  "providerModelPreferences.codex.hiddenModels" (list
-    "openai-glob-luna-56-cheap"
-  )
+  "providerModelPreferences.codex.hiddenModels" list
   "providerModelPreferences.codex.modelOrder" (list
+    "openai-glob-terra-61-affordable"
     "openai-glob-sol-61-expensive"
     "openai-glob-luna-6-cheap"
   )
 ) (`{
   "textGenerationModelSelection": {
     "instanceId": "codex",
-    "model": "openai-glob-luna-6-cheap",
+    "model": "openai-glob-terra-61-affordable",
     "options": [{ "id": "reasoningEffort", "value": "low" }]
   }
 }` | fromJson) $pinned -}}
