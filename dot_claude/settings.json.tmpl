@@ -9,8 +9,8 @@
 {{- if eq .workstation_type "work" }}
   "modelOverrides": {
     "claude-opus-5-5": "bedrock-anthropic-eu-opus-55-expensive",
-    "claude-sonnet-5-5": "bedrock-anthropic-eu-sonnet-55-affordable",
-    "claude-haiku-4-5": "bedrock-anthropic-eu-haiku-45-cheap"
+    "claude-sonnet-5-5": "bedrock-anthropic-eu-sonnet-55-expensive",
+    "claude-haiku-5-5": "bedrock-anthropic-eu-haiku-55-cheap"
   },
   "modelPicker": {
     "replaceBuiltInOptions": true,
@@ -22,19 +22,20 @@
         "behavesAs": "claude-opus-5-5"
       },
       {
-        "model": "bedrock-anthropic-eu-sonnet-55-affordable",
+        "model": "bedrock-anthropic-eu-sonnet-55-expensive",
         "label": "Sonnet 5.5",
         "description": "1M context, 128K max output",
         "behavesAs": "claude-sonnet-5-5"
       },
       {
-        "model": "bedrock-anthropic-eu-haiku-45-cheap",
-        "label": "Haiku 4.5",
-        "description": "200K context, 64K max output",
-        "behavesAs": "claude-haiku-4-5"
+        "model": "bedrock-anthropic-eu-haiku-55-cheap",
+        "label": "Haiku 5.5",
+        "description": "1M context, 128K max output",
+        "behavesAs": "claude-haiku-5-5"
       }
     ]
   },
 {{- end }}
+  "model": "claude-sonnet-5-5",
   "theme": "auto"
 }
