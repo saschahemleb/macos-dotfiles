@@ -10,7 +10,7 @@
   "branchNamingMode": "semantic",
   "branchNamePrefix": "",
   "projectSettingsFolded": true,
-  "storageCleanup": { "worktreeOnMerge": true, "worktreeOnDelete": true },
+  "storageCleanup": { "worktreeOnMerge": true, "worktreeOnDelete": true, "worktreeSettledAfterDays": 7 },
   "removeAgentCreditsOnMerge": true,
   "reviewGuidesEnabled": true,
   "addProjectBaseDirectory": "~/Developer/",
