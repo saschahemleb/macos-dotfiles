@@ -69,8 +69,8 @@
 ) (`{
   "defaultModelSelection": {
     "instanceId": "claudeAgent",
-    "model": "bedrock-anthropic-eu-sonnet-55-expensive[1m]",
-    "options": [{ "id": "effort", "value": "high" }]
+    "model": "bedrock-anthropic-eu-sonnet-55-expensive",
+    "options": [{ "id": "effort", "value": "default" }]
   },
   "textGenerationModelSelection": {
     "instanceId": "claudeAgent",
