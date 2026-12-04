@@ -75,7 +75,7 @@ for _, app in ipairs(apps) do
   end)
 end
 
-{{- if not (stat "/Applications/Rex Beta.app") }}
+{{- if not (stat "/Applications/Rex.app") }}
 {{- if stat "/Applications/Ghostty.app" }}
 hs.hotkey.bind(hyper, "return", function()
   local app = hs.application.get("com.mitchellh.ghostty")
@@ -90,7 +90,7 @@ end)
 {{- else }}
 
 local rexBundleID = "com.superlogical.rex"
-local rexCLI = "/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+local rexCLI = "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
 
 local function rexWindows()
   return appWindows(hs.application.applicationsForBundleID(rexBundleID))
