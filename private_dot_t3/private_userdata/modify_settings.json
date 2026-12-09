@@ -99,7 +99,7 @@
   "providerModelPreferences.codex.hiddenModels" list
   "providerModelPreferences.codex.modelOrder" (list
     "openai-glob-terra-61-affordable"
-    "openai-glob-sol-61-expensive"
+    "openai-glob-sol-62-expensive"
     "openai-glob-luna-6-cheap"
   )
 ) (`{
