@@ -179,16 +179,16 @@ end)
 local windowMods = { "ctrl", "alt" }
 local gap = 8
 
-local function placeColumn(start, width)
+local function placeColumn(start, width, gapsBefore, gapsAfter)
   return function()
     local win = hs.window.focusedWindow()
     if not win then
       return
     end
     local screen = win:screen():frame()
-    local columns = screen.w - 3 * gap
+    local columns = screen.w - (2 + gapsBefore + gapsAfter) * gap
     win:setFrame({
-      x = screen.x + gap + columns * start + (start > 0 and gap or 0),
+      x = screen.x + (1 + gapsBefore) * gap + columns * start,
       y = screen.y + gap,
       w = columns * width,
       h = screen.h - 2 * gap,
@@ -210,28 +210,15 @@ local function maximize()
   })
 end
 
-local function center()
-  local win = hs.window.focusedWindow()
-  if not win then
-    return
-  end
-  local screen = win:screen():frame()
-  local frame = win:frame()
-  frame.w = math.min(frame.w, screen.w - 2 * gap)
-  frame.h = math.min(frame.h, screen.h - 2 * gap)
-  frame.x = screen.x + (screen.w - frame.w) / 2
-  frame.y = screen.y + (screen.h - frame.h) / 2
-  win:setFrame(frame)
-end
+local centerHalf = placeColumn(1 / 4, 1 / 2, 1, 1)
 
-hs.hotkey.bind(windowMods, "d", placeColumn(0, 1 / 3))
-hs.hotkey.bind(windowMods, "f", placeColumn(0, 2 / 3))
-hs.hotkey.bind(windowMods, "g", placeColumn(1 / 3, 2 / 3))
-hs.hotkey.bind(windowMods, "h", placeColumn(2 / 3, 1 / 3))
-hs.hotkey.bind(windowMods, "left", placeColumn(0, 1 / 2))
-hs.hotkey.bind(windowMods, "right", placeColumn(1 / 2, 1 / 2))
+hs.hotkey.bind(windowMods, "d", placeColumn(0, 1 / 4, 0, 2))
+hs.hotkey.bind(windowMods, "f", centerHalf)
+hs.hotkey.bind(windowMods, "g", placeColumn(3 / 4, 1 / 4, 2, 0))
+hs.hotkey.bind(windowMods, "left", placeColumn(0, 1 / 2, 0, 1))
+hs.hotkey.bind(windowMods, "right", placeColumn(1 / 2, 1 / 2, 1, 0))
 hs.hotkey.bind(windowMods, "return", maximize)
-hs.hotkey.bind(windowMods, "c", center)
+hs.hotkey.bind(windowMods, "c", centerHalf)
 {{- end }}
 
 local appIcons = {}
