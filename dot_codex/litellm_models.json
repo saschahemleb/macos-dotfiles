@@ -364,41 +364,6 @@
       "node_repl_disabled": false,
       "tool_mode": "code_mode_only",
       "multi_agent_version": "v2"
-    },
-    {
-      "slug": "bedrock-amazon-glob-ergo-10-cheap",
-      "display_name": "Amazon Ergo 1.0",
-      "description": "869K input, 128K max output, text only",
-      "default_reasoning_level": "medium",
-      "supported_reasoning_levels": [
-        {
-          "effort": "low",
-          "description": "Fast responses with lighter reasoning"
-        },
-        {
-          "effort": "medium",
-          "description": "Balances speed and reasoning depth for everyday tasks"
-        }
-      ],
-      "shell_type": "unified_exec",
-      "visibility": "list",
-      "supported_in_api": true,
-      "priority": 3,
-      "base_instructions": "You are Codex, a coding assistant. Help the user work in the shared workspace and follow the applicable instructions.",
-      "support_verbosity": false,
-      "default_reasoning_summary": "none",
-      "supports_search_tool": false,
-      "context_window": 868928,
-      "max_context_window": 868928,
-      "effective_context_window_percent": 95,
-      "experimental_supported_tools": [],
-      "input_modalities": [
-        "text"
-      ],
-      "truncation_policy": {
-        "mode": "tokens",
-        "limit": 10000
-      }
     }
   ]
 }

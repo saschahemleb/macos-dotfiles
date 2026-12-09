@@ -32,17 +32,10 @@
         "label": "Haiku 5.5",
         "description": "1M context, 128K max output",
         "behavesAs": "claude-haiku-5-5"
-      },
-      {
-        "model": "bedrock-amazon-glob-ergo-10-cheap[1m]",
-        "label": "Amazon Ergo 1.0",
-        "description": "1M context, 128K max output, text only"
       }
     ]
   },
-  "model": "bedrock-amazon-glob-ergo-10-cheap[1m]",
-{{- else }}
-  "model": "claude-sonnet-5-5",
 {{- end }}
+  "model": "claude-sonnet-5-5",
   "theme": "auto"
 }
