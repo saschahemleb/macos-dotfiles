@@ -64,13 +64,14 @@
       (dict "slug" "bedrock-anthropic-eu-opus-55-expensive[1m]" "name" "Opus 5.5" "capabilities" $effort)
       (dict "slug" "bedrock-anthropic-eu-sonnet-55-expensive[1m]" "name" "Sonnet 5.5" "capabilities" $effort)
       (dict "slug" "bedrock-anthropic-eu-haiku-55-cheap[1m]" "name" "Haiku 5.5" "capabilities" (dict "optionDescriptors" list))
+      (dict "slug" "bedrock-amazon-glob-ergo-10-cheap[1m]" "name" "Amazon Ergo 1.0" "capabilities" (dict "optionDescriptors" list))
     ))
   )
 ) (`{
   "defaultModelSelection": {
     "instanceId": "claudeAgent",
-    "model": "bedrock-anthropic-eu-sonnet-55-expensive",
-    "options": [{ "id": "effort", "value": "default" }]
+    "model": "bedrock-amazon-glob-ergo-10-cheap[1m]",
+    "options": []
   },
   "textGenerationModelSelection": {
     "instanceId": "claudeAgent",
@@ -78,7 +79,7 @@
     "options": [{ "id": "effort", "value": "medium" }]
   },
   "favorites": []
-}` | fromJson) $pinned -}}
+}` | fromJson) (omit $pinned "providerInstances.claudeAgent.config.customModels") -}}
 {{- else -}}
 {{-   $pinned = merge (`{
   "providerInstances.claudeAgent.enabled": true,
@@ -101,11 +102,12 @@
     "openai-glob-terra-61-affordable"
     "openai-glob-sol-62-expensive"
     "openai-glob-luna-6-cheap"
+    "bedrock-amazon-glob-ergo-10-cheap"
   )
 ) (`{
   "defaultModelSelection": {
     "instanceId": "codex",
-    "model": "openai-glob-sol-62-expensive",
+    "model": "bedrock-amazon-glob-ergo-10-cheap",
     "options": [{ "id": "reasoningEffort", "value": "medium" }]
   },
   "textGenerationModelSelection": {
