@@ -8,7 +8,7 @@
 {{- if eq .workstation_type "work" -}}
 {{-   $pinned = merge (dict
   "model_provider" "litellm"
-  "model" "bedrock-amazon-glob-ergo-10-cheap"
+  "model" "openai-glob-terra-61-affordable"
   "model_catalog_json" (joinPath .chezmoi.homeDir ".codex/litellm_models.json")
   "model_providers.litellm" (dict
     "name" "Eventim LiteLLM"
