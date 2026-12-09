@@ -103,6 +103,11 @@
     "openai-glob-luna-6-cheap"
   )
 ) (`{
+  "defaultModelSelection": {
+    "instanceId": "codex",
+    "model": "openai-glob-sol-62-expensive",
+    "options": [{ "id": "reasoningEffort", "value": "medium" }]
+  },
   "textGenerationModelSelection": {
     "instanceId": "codex",
     "model": "openai-glob-terra-61-affordable",
