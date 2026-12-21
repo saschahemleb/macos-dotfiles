@@ -22,7 +22,7 @@ return {
                 hoverPreviewsEnabled = false,
                 notchMode = "off",
                 position = "right",
-                reserveLayoutSpace = false,
+                reserveLayoutSpace = true,
                 windowLevel = "popup",
             },
         },
